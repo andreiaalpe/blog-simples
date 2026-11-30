@@ -4,6 +4,7 @@ from django import forms
 from django.contrib.auth.forms import UserCreationForm
 from django.core.validators import FileExtensionValidator
 from .models import User
+from .models import Contact
 
 
 class ProfileForm(forms.ModelForm):
@@ -71,3 +72,22 @@ class RegisterForm(UserCreationForm):
         self.fields['password2'].label = 'Confirme a senha'
         self.fields['password2'].widget.attrs.update({'class': 'form-control'})
         self.order_fields(['name', 'username', 'email', 'birth_date', 'image', 'metadata', 'password1', 'password2',])
+class ContactForm(forms.ModelForm):
+
+    class Meta:
+
+        model = Contact
+
+        fields = ['name', 'email', 'subject', 'message']
+
+        widgets = {
+
+            'name': forms.TextInput(attrs={'class': 'form-control', 'minlength': 2}),
+
+            'email': forms.EmailInput(attrs={'class': 'form-control'}),
+
+            'subject': forms.TextInput(attrs={'class': 'form-control', 'minlength': 3}),
+
+            'message': forms.Textarea(attrs={'class': 'form-control', 'rows': 4, 'minlength': 4}),
+
+        }

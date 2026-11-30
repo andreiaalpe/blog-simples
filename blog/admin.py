@@ -2,8 +2,7 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 from django.contrib.auth.forms import UserChangeForm, UserCreationForm
-
-from .models import User, Post
+from .models import User, Post, Contact
 
 
 class CustomUserCreationForm(UserCreationForm):

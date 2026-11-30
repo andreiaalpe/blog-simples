@@ -123,3 +123,68 @@ class Post(models.Model):
 
     def __str__(self):
         return self.title
+    
+class ContactManager(models.Manager):
+
+    # Oculta somente contatos com `is_deleted=True`
+
+    def get_queryset(self):
+
+        return super().get_queryset().filter(is_deleted=False)
+
+
+
+
+
+class Contact(models.Model):
+
+    STATUS_CHOICES = [
+
+        ('recebido', 'Recebido'),
+
+        ('lido', 'Lido'),
+
+        ('respondido', 'Respondido'),
+
+        ('apagado', 'Apagado'),
+
+    ]
+
+
+
+    created_at = models.DateTimeField('Data de envio', auto_now_add=True)
+
+    name = models.CharField('Nome', max_length=100)
+
+    email = models.EmailField('E-mail')
+
+    subject = models.CharField('Assunto', max_length=150)
+
+    message = models.TextField('Mensagem')
+
+    status = models.CharField('Status', max_length=10, choices=STATUS_CHOICES, default='recebido')
+
+    is_deleted = models.BooleanField('Apagado?', default=False)
+
+
+
+    objects = ContactManager()        # padrão (Admin, views, etc.)
+
+    all_objects = models.Manager()    # traz tudo, inclusive apagados
+
+
+
+    class Meta:
+
+        verbose_name = 'Contato'
+
+        verbose_name_plural = 'Contatos'
+
+        ordering = ['-created_at']
+
+
+
+    def __str__(self):
+
+        return f'{self.subject} ({self.name})'
+    

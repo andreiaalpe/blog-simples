@@ -25,7 +25,7 @@ urlpatterns = [
     # Troca da senha
     path(
         'profile/password/',
-        PasswordChangeView.as_view(),
+        views.PasswordChangeView.as_view(),
         name='password_change'
     ),
 ]

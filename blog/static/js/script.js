@@ -1,5 +1,5 @@
 // Fecha os alerts após 10 segundos
-document.querySelectorAll('.alert').forEach(alert => {
+document.querySelectorAll('.alert-dismissible').forEach(alert => {
     setTimeout(() => { bootstrap.Alert.getOrCreateInstance(alert).close(); }, 10000);
 });
 

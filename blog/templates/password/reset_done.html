@@ -1,0 +1,16 @@
+{% extends '_base.html' %}
+
+{% block content %}
+<section>
+    <h2 class="mb-4">Verifique seu e-mail</h2>
+    <p>
+        Se encontramos uma conta associada ao endereço informado,
+        enviaremos instruções para redefinir sua senha.
+    </p>
+    <p>Verifique também sua pasta de spam.</p>
+    <a href="{% url 'home' %}" class="btn btn-primary mt-3">Voltar ao início</a>
+</section>
+
+{% endblock %}
+
+{% block aside %}{% endblock %}

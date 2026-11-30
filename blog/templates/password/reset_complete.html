@@ -1,0 +1,16 @@
+{% extends '_base.html' %}
+
+{% block content %}
+
+<section>
+    <h2 class="mb-4">Senha redefinida!</h2>
+    <p>
+        Sua senha foi alterada com sucesso.
+        Agora você já pode acessar sua conta.
+    </p>
+    <a href="{% url 'home' %}" class="btn btn-primary mt-3">Voltar ao início</a>
+</section>
+
+{% endblock %}
+
+{% block aside %}{% endblock %}

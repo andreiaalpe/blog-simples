@@ -1,0 +1,97 @@
+{# blog\templates\about_owner.html #}
+{% extends '_base.html' %}
+{% load static %}
+{% block content %}
+<p>
+
+    <img src="{% static 'img/minhafoto.jpg' %}" alt="{{ user.username }}" class="float-start me-4 mb-4 rounded"
+        style="width: 200px;">
+
+<h4 class="mb-4 text-center">Conhecimento, tecnologia e a constante busca por inovação.</h4>
+
+<p>Por trás deste espaço dedicado à Tecnologia da Informação está um entusiasta do conhecimento, da inovação e das
+    inúmeras possibilidades que a tecnologia proporciona. Alguém que acredita no potencial transformador da informática
+    e reconhece no desenvolvimento tecnológico uma das principais forças responsáveis pelas mudanças que moldam a
+    sociedade contemporânea. O interesse pela área vai muito além da utilização de ferramentas e sistemas: envolve
+    compreender seus fundamentos, investigar seu funcionamento, explorar novas possibilidades e acompanhar as constantes
+    transformações que fazem da Tecnologia da Informação um campo tão dinâmico, desafiador e fascinante.</p>
+
+<p>A programação e o desenvolvimento de software representam importantes áreas de interesse, especialmente pela
+    capacidade de transformar ideias em soluções concretas. A possibilidade de conceber, planejar e implementar
+    aplicações capazes de resolver problemas reais é um dos aspectos mais interessantes desse universo. Linguagens de
+    programação, estruturas de dados, algoritmos, frameworks, bibliotecas e diferentes paradigmas de desenvolvimento
+    fazem parte desse amplo campo de exploração. Cada tecnologia apresenta características próprias, diferentes
+    possibilidades de aplicação e desafios particulares, tornando o aprendizado uma atividade permanente e estimulante.
+</p>
+
+<p>Outro aspecto que desperta grande interesse é a organização e o gerenciamento das informações. Os bancos de dados
+    constituem a base de inúmeras aplicações modernas e representam um componente essencial da infraestrutura digital.
+    Compreender sua estrutura, os mecanismos de armazenamento, os relacionamentos entre entidades, as consultas e os
+    processos de manipulação de dados é fundamental para desenvolver sistemas consistentes e confiáveis. Nesse contexto,
+    diferentes tecnologias e sistemas gerenciadores são objeto de estudo e experimentação, sempre considerando suas
+    particularidades, possibilidades de utilização e aplicações em projetos reais.</p>
+
+<p>A segurança da informação também ocupa posição de destaque nessa jornada de conhecimento. Em um ambiente cada vez
+    mais conectado, compreender os riscos associados à utilização de sistemas computacionais tornou-se indispensável.
+    Questões relacionadas à privacidade, proteção de dados, autenticação, criptografia, vulnerabilidades e segurança de
+    aplicações exigem atenção constante e atualização permanente. A tecnologia oferece inúmeras facilidades, mas também
+    impõe responsabilidades. Por isso, conhecer os mecanismos de proteção e compreender as boas práticas de segurança
+    são aspectos fundamentais para quem deseja desenvolver, administrar ou simplesmente utilizar soluções digitais de
+    maneira consciente e responsável.</p>
+
+<p>Entre os assuntos que mais despertam curiosidade e interesse está a inteligência artificial, uma área que vem
+    ampliando significativamente as fronteiras da computação. Seus avanços representam uma transformação importante na
+    maneira como pessoas e organizações interagem com a tecnologia. Modelos generativos, aprendizado de máquina,
+    processamento de linguagem natural, automação inteligente e assistentes virtuais são apenas alguns exemplos de um
+    universo que ainda apresenta enormes possibilidades de evolução. Acompanhar essas mudanças, compreender seus
+    fundamentos e experimentar suas aplicações práticas constitui uma oportunidade de aprendizado e reflexão sobre o
+    futuro da tecnologia e suas consequências para a sociedade.</p>
+
+<p>Acredita-se que o conhecimento tecnológico não deve permanecer restrito a especialistas ou a ambientes acadêmicos.
+    Pelo contrário, precisa ser compartilhado, discutido e continuamente ampliado. A documentação técnica, os livros, os
+    artigos, os projetos práticos, as comunidades de desenvolvimento e a experimentação são fontes importantes de
+    aprendizado. Cada problema encontrado durante o desenvolvimento de um projeto representa uma oportunidade de
+    compreender melhor determinada tecnologia, aprimorar habilidades e descobrir novas maneiras de solucionar desafios.
+    É justamente essa combinação entre teoria e prática que torna o aprendizado em Tecnologia da Informação tão
+    interessante.</p>
+
+<p>Este espaço nasce também da vontade de organizar ideias, registrar descobertas, compartilhar experiências e reunir
+    informações sobre assuntos que fazem parte desse universo. Mais do que apresentar respostas prontas, a proposta é
+    estimular a curiosidade, incentivar a investigação e contribuir para que outras pessoas possam ampliar seus
+    conhecimentos. Afinal, uma explicação compartilhada pode despertar uma nova ideia, facilitar a compreensão de um
+    conceito ou até mesmo servir como ponto de partida para o desenvolvimento de um projeto.</p>
+
+<p>A tecnologia não para de evoluir, e acompanhar esse movimento exige disposição para aprender continuamente.
+    Ferramentas que hoje representam inovação podem se tornar obsoletas em poucos anos, enquanto novas linguagens,
+    plataformas e metodologias surgem constantemente. Nesse cenário, mais importante do que dominar uma ferramenta
+    específica é desenvolver a capacidade de aprender, pesquisar, questionar e adaptar-se. A curiosidade, o pensamento
+    lógico e a disposição para experimentar são características fundamentais para quem deseja acompanhar essa evolução.
+</p>
+
+<p>Por aqui, a proposta é justamente essa: explorar o universo da Tecnologia da Informação com interesse, profundidade e
+    espírito investigativo. Compartilhar conhecimentos, apresentar tecnologias, discutir conceitos, registrar
+    experiências e acompanhar tendências são atividades que fazem parte dessa iniciativa. O objetivo é construir um
+    espaço de referência para consultas, estudos e descobertas, mantendo sempre aberta a possibilidade de aprender algo
+    novo.</p>
+
+<p>Porque, no universo da tecnologia, o conhecimento nunca está definitivamente concluído. Sempre existe uma nova
+    linguagem para conhecer, um algoritmo para compreender, um banco de dados para explorar, uma vulnerabilidade para
+    investigar ou uma inteligência artificial capaz de apresentar novas possibilidades. E é justamente essa constante
+    evolução que torna essa jornada tão interessante.</p>
+
+<p class="text-center"><em>Aprender, experimentar, desenvolver e compartilhar. A tecnologia evolui, e o conhecimento acompanha esse
+        movimento.</em></p>
+
+</section>
+{% endblock %}
+
+{% block aside %}
+
+<h3><i class="bi bi-plus-lg"></i> Sobre</h3>
+<div class="list-group mt-3">
+    <a href="{% url 'about_site' %}" class="list-group-item list-group-item-action">Sobre o Site</a>
+    <a href="{% url 'about_owner' %}" class="list-group-item list-group-item-action">Sobre o Autor</a>
+    <a href="{% url 'privacy' %}" class="list-group-item list-group-item-action">Políticas de Privacidade</a>
+</div>
+
+{% endblock %}

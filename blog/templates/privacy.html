@@ -1,0 +1,243 @@
+{# blog\templates\privacy.html #}
+{% extends '_base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="alert alert-secondary">
+    <small>Última atualização: 04 de dezembro de 2026.</small>
+</div>
+
+<p class="text-center my-4"><img src="{% static 'img/privacy.png' %}" alt="Políticas de Privacidade"
+        class="img-fluid me-4 mb-4 rounded"></p>
+
+<h4>1. Introdução</h4>
+<p>A privacidade e a proteção dos dados pessoais dos nossos usuários são aspectos fundamentais para o funcionamento
+    deste site. Nosso compromisso é tratar as informações pessoais com responsabilidade, transparência e respeito,
+    adotando medidas destinadas a preservar a segurança e a confidencialidade dos dados armazenados em nossa plataforma.
+</p>
+<p>Esta Política de Privacidade estabelece as condições relacionadas à coleta, utilização, armazenamento,
+    compartilhamento e tratamento das informações pessoais fornecidas pelos visitantes e usuários durante a utilização
+    dos serviços disponibilizados.</p>
+<p>O tratamento de dados pessoais observa os princípios e as disposições da Lei Geral de Proteção de Dados Pessoais
+    (LGPD), Lei nº 13.709/2018, bem como demais normas aplicáveis à proteção da privacidade e dos direitos dos
+    titulares.</p>
+<p>Ao utilizar os recursos disponibilizados, especialmente aqueles que exigem a criação de uma conta, o usuário declara
+    estar ciente das condições apresentadas neste documento.</p>
+
+<h4>2. Informações coletadas</h4>
+<p>Para disponibilizar funcionalidades relacionadas ao cadastro, autenticação, publicação de conteúdos e interação entre
+    usuários, este site poderá coletar e armazenar diferentes categorias de informações pessoais.</p>
+<p>Durante o processo de criação de uma conta, poderão ser solicitadas as seguintes informações:</p>
+<ul>
+    <li><strong>Nome:</strong> utilizado para identificação do usuário dentro da plataforma e associação às suas
+        atividades.</li>
+    <li><strong>Endereço de e-mail:</strong> utilizado para identificação da conta, comunicação e eventual recuperação
+        de acesso.</li>
+    <li><strong>Senha:</strong> utilizada para autenticação e proteção do acesso à conta.</li>
+    <li><strong>Data de nascimento:</strong> informação opcional, fornecida voluntariamente pelo usuário.</li>
+    <li><strong>Imagem de perfil:</strong> arquivo de imagem enviado voluntariamente para personalização da
+        identificação visual da conta.</li>
+</ul>
+<p>Além dessas informações, poderão ser armazenados dados complementares associados ao perfil do usuário, quando
+    aplicável, bem como informações relacionadas às atividades realizadas na plataforma.</p>
+<p>O fornecimento de determinados dados é necessário para a criação e manutenção da conta, enquanto outras informações
+    são opcionais e dependem da decisão do próprio usuário.</p>
+
+<h4>3. Utilização das informações</h4>
+<p>As informações coletadas são utilizadas para permitir o funcionamento adequado dos serviços oferecidos e proporcionar
+    uma experiência de utilização organizada e personalizada.</p>
+<p>Entre as principais finalidades do tratamento de dados estão:</p>
+<ul>
+    <li>Criar, identificar e administrar contas de usuários.</li>
+    <li>Permitir a autenticação e o controle de acesso à plataforma.</li>
+    <li>Associar publicações e comentários aos respectivos autores.</li>
+    <li>Exibir informações de identificação e imagens de perfil.</li>
+    <li>Possibilitar a manutenção e atualização dos dados cadastrais.</li>
+    <li>Permitir a comunicação entre os responsáveis pelo site e seus usuários.</li>
+    <li>Gerenciar solicitações encaminhadas por meio dos formulários de contato.</li>
+    <li>Identificar atividades suspeitas e contribuir para a segurança da plataforma.</li>
+    <li>Realizar procedimentos técnicos necessários à manutenção e ao aprimoramento dos serviços.</li>
+</ul>
+<p>As informações não deverão ser utilizadas para finalidades incompatíveis com aquelas que justificam sua coleta,
+    respeitando-se as bases legais aplicáveis e os direitos dos titulares.</p>
+
+<h4>4. Armazenamento e proteção das senhas</h4>
+<p>As senhas utilizadas para autenticação dos usuários recebem tratamento específico, uma vez que representam
+    informações essenciais para a segurança das contas.</p>
+<p>A plataforma utiliza o sistema de autenticação disponibilizado pelo framework Django, que oferece mecanismos próprios
+    para armazenamento seguro de credenciais.
+<p>Quando utilizadas corretamente as rotinas de autenticação do Django, as senhas são armazenadas por meio de funções
+    criptográficas de hash, acompanhadas dos mecanismos de proteção correspondentes, não sendo mantidas como texto
+    simples no banco de dados.</p>
+<p>As senhas não devem ser compartilhadas, divulgadas ou disponibilizadas em conteúdos públicos.</p>
+<p>Recomendamos que cada usuário utilize senhas fortes, exclusivas e de difícil identificação, evitando sua reutilização
+    em diferentes serviços e plataformas.</p>
+
+<h4>5. Publicações e comentários</h4>
+<p>A plataforma permite que usuários cadastrados participem da produção e do compartilhamento de conteúdos, incluindo
+    publicações e comentários associados às respectivas contas.</p>
+<p>As informações relacionadas a essas atividades poderão ser armazenadas e utilizadas para identificar seus autores,
+    organizar os conteúdos e manter o histórico de interações realizadas no site.</p>
+<p>Dependendo das configurações de publicação e visibilidade, determinados conteúdos poderão ser disponibilizados
+    publicamente para consulta por outros visitantes, inclusive pessoas que não possuam cadastro.</p>
+<p>O usuário é responsável pelas informações e pelos materiais que decide publicar, devendo observar os direitos de
+    terceiros, as normas legais aplicáveis e as condições de utilização da plataforma.</p>
+<p>Recomendamos que informações pessoais, dados confidenciais, credenciais de acesso e outros conteúdos de natureza
+    privada não sejam divulgados em publicações ou comentários públicos.</p>
+
+<h4>6. Imagens de perfil e arquivos enviados</h4>
+<p>O usuário poderá enviar voluntariamente uma imagem para utilização como fotografia de perfil.</p>
+<p>Os arquivos enviados serão armazenados na infraestrutura utilizada pela aplicação, associados à respectiva conta e
+    identificados por nomes de arquivo exclusivos, de acordo com os mecanismos técnicos implementados pela plataforma.
+</p>
+<p>As imagens poderão ser utilizadas para personalizar a identificação visual dos usuários em diferentes áreas do site,
+    incluindo publicações, comentários e demais componentes da interface.</p>
+<p>A visibilidade das imagens dependerá das funcionalidades e das configurações de acesso implementadas na plataforma.
+    Caso sejam disponibilizadas publicamente, poderão ser visualizadas por outros visitantes e usuários.</p>
+<p>O envio de imagens deverá respeitar os direitos autorais, os direitos de imagem e demais disposições legais
+    aplicáveis.</p>
+
+<h4>7. Dados de navegação e cookies</h4>
+<p>Durante a utilização do site, determinadas informações técnicas poderão ser coletadas automaticamente para garantir o
+    funcionamento adequado da aplicação.</p>
+<p>Essas informações podem incluir endereço IP, tipo de navegador, sistema operacional, data e horário de acesso,
+    páginas visitadas e outros dados técnicos relacionados à navegação.</p>
+<p>Também poderão ser utilizados cookies e tecnologias semelhantes para manter sessões autenticadas, preservar
+    determinadas preferências, garantir mecanismos de segurança e melhorar a experiência de utilização.</p>
+<p>Os cookies são pequenos arquivos armazenados no dispositivo do visitante e podem desempenhar funções essenciais para
+    o funcionamento de aplicações web.</p>
+<p>No caso de usuários autenticados, determinados mecanismos de sessão são necessários para manter o reconhecimento da
+    conta durante a navegação, evitando a necessidade de realizar autenticação a cada acesso.</p>
+<p>O visitante poderá gerenciar a utilização de cookies por meio das configurações de seu navegador. Entretanto, a
+    desativação de determinados recursos poderá comprometer funcionalidades relacionadas à autenticação e à utilização
+    da plataforma.</p>
+
+<h4>8. Formulários de contato e comunicação</h4>
+<p>O site poderá disponibilizar formulários destinados ao envio de mensagens, dúvidas, sugestões, solicitações ou outras
+    comunicações relacionadas aos conteúdos e serviços oferecidos.</p>
+<p>Para utilização desses recursos, poderão ser solicitadas informações como nome, endereço de e-mail, assunto e
+    conteúdo da mensagem.</p>
+<p>As informações fornecidas serão utilizadas para identificar o remetente, compreender a solicitação e possibilitar o
+    encaminhamento de uma resposta, quando necessário.</p>
+<p>As mensagens recebidas poderão ser armazenadas para fins de acompanhamento, organização administrativa e manutenção
+    do histórico de atendimento, observados os períodos de conservação aplicáveis.</p>
+
+<h4>9. Compartilhamento de informações</h4>
+<p>As informações pessoais armazenadas não são comercializadas ou disponibilizadas indiscriminadamente para terceiros.
+</p>
+<p>Entretanto, determinados dados poderão ser compartilhados quando isso for necessário para a operação e manutenção dos
+    serviços, especialmente com fornecedores de infraestrutura tecnológica, hospedagem, armazenamento, segurança e
+    outros serviços essenciais ao funcionamento da aplicação.</p>
+<p>O compartilhamento também poderá ocorrer para cumprimento de obrigações legais, atendimento de determinações
+    judiciais, solicitações de autoridades competentes ou exercício regular de direitos.</p>
+<p>Sempre que aplicável, serão observadas as disposições legais relativas à proteção de dados pessoais e às
+    responsabilidades dos agentes envolvidos no tratamento das informações.</p>
+
+<h4>10. Serviços e plataformas de terceiros</h4>
+<p>Este site poderá apresentar links, referências e integrações com serviços externos relacionados à Tecnologia da
+    Informação, incluindo plataformas de desenvolvimento, documentação técnica, ferramentas educacionais, repositórios
+    de código e outros recursos disponíveis na internet.</p>
+<p>Esses serviços possuem suas próprias políticas de privacidade e condições de utilização, que podem ser diferentes das
+    práticas adotadas neste site.</p>
+<p>O responsável por esta plataforma não possui controle direto sobre os mecanismos de coleta, armazenamento e
+    tratamento de informações utilizados por terceiros.</p>
+<p>Recomendamos que os usuários consultem as respectivas políticas antes de fornecer informações pessoais ou utilizar
+    serviços externos.</p>
+
+<h4>11. Segurança das informações</h4>
+<p>São adotadas medidas técnicas e administrativas destinadas a proteger as informações armazenadas contra acessos não
+    autorizados, alterações indevidas, divulgação acidental, perda ou destruição.</p>
+<p>Entre as práticas de segurança que podem ser utilizadas estão mecanismos de autenticação, controle de acesso,
+    proteção da infraestrutura, atualizações de software, utilização de protocolos seguros de comunicação e
+    procedimentos de manutenção do ambiente computacional.</p>
+<p>O acesso às informações administrativas é restrito às operações e aos responsáveis autorizados, conforme as
+    necessidades de funcionamento da plataforma.</p>
+<p>Apesar dos cuidados adotados, nenhum ambiente conectado à internet está completamente livre de riscos. Dessa forma,
+    não é possível garantir proteção absoluta contra todas as ameaças, vulnerabilidades ou incidentes de segurança.</p>
+<p>Na ocorrência de incidentes que possam ocasionar riscos ou danos relevantes aos titulares, serão observadas as
+    medidas e obrigações de comunicação previstas na legislação aplicável.</p>
+
+<h4>12. Conservação e exclusão de dados</h4>
+<p>As informações pessoais serão conservadas pelo período necessário ao cumprimento das finalidades para as quais foram
+    coletadas, observadas as obrigações legais, regulatórias e demais hipóteses de conservação previstas na legislação.
+</p>
+<p>A plataforma poderá utilizar mecanismos de exclusão lógica (*Soft Delete*), nos quais determinados registros são
+    marcados como excluídos sem que sejam imediatamente removidos fisicamente do banco de dados.</p>
+<p>Esse procedimento permite preservar a integridade dos relacionamentos entre registros e manter mecanismos de
+    recuperação ou administração, quando tecnicamente necessário.</p>
+<p>Entretanto, a marcação de um cadastro como excluído não significa, por si só, que todas as informações pessoais
+    relacionadas tenham sido definitivamente eliminadas.</p>
+<p>As solicitações de exclusão deverão ser avaliadas considerando a finalidade do tratamento, os registros associados,
+    os períodos de conservação e as hipóteses legais que autorizam a manutenção dos dados.</p>
+<p>Quando não existir justificativa legal para sua conservação, serão adotadas as medidas cabíveis para eliminação ou
+    anonimização das informações.</p>
+
+<h4>13. Direitos dos titulares de dados</h4>
+<p>Nos termos da Lei Geral de Proteção de Dados Pessoais, os usuários possuem direitos relacionados às informações
+    pessoais que são objeto de tratamento.</p>
+<p>Entre esses direitos estão:</p>
+<ul>
+    <li>Confirmar a existência de tratamento de seus dados pessoais.</li>
+    <li>Solicitar acesso às informações armazenadas.</li>
+    <li>Solicitar correção de dados incompletos, inexatos ou desatualizados.</li>
+    <li>Solicitar anonimização, bloqueio ou eliminação de dados desnecessários ou tratados em desconformidade com a
+        legislação.</li>
+    <li>Solicitar portabilidade dos dados, observados os requisitos legais e regulamentares.</li>
+    <li>Solicitar informações sobre o compartilhamento de dados com terceiros.</li>
+    <li>Solicitar a eliminação dos dados tratados com base no consentimento, ressalvadas as hipóteses legais de
+        conservação.</li>
+    <li>Revogar o consentimento, quando essa for a base legal utilizada para o tratamento.</li>
+    <li>Opor-se ao tratamento realizado em desconformidade com a legislação, observadas as condições legais.</li>
+</ul>
+<p>As solicitações poderão ser encaminhadas por meio dos canais de comunicação disponibilizados no site e serão
+    analisadas conforme os procedimentos aplicáveis.</p>
+
+<h4>14. Privacidade de crianças e adolescentes</h4>
+<p>A proteção dos dados pessoais de crianças e adolescentes exige cuidados específicos.</p>
+<p>A plataforma não tem como objetivo coletar intencionalmente informações pessoais de crianças ou adolescentes em
+    desacordo com as disposições legais aplicáveis.</p>
+<p>Caso sejam identificadas situações que envolvam tratamento inadequado de dados pessoais de menores de idade, serão
+    avaliadas as providências necessárias para adequação à legislação, especialmente às disposições específicas da LGPD
+    relacionadas à proteção desse público.</p>
+
+<h4>15. Alterações nesta Política de Privacidade</h4>
+<p>Esta Política de Privacidade poderá ser modificada ou atualizada periodicamente para refletir alterações nas
+    funcionalidades da plataforma, nos procedimentos de tratamento de informações, nos serviços tecnológicos utilizados
+    ou na legislação aplicável.</p>
+<p>As alterações serão publicadas nesta página, acompanhadas da respectiva data de atualização.</p>
+<p>Recomendamos que os usuários consultem periodicamente este documento para permanecerem informados sobre as práticas
+    relacionadas à privacidade e à proteção de dados pessoais.</p>
+
+<h4>16. Contato</h4>
+<p>Para esclarecimentos, solicitações ou informações relacionadas a esta Política de Privacidade e ao tratamento de
+    dados pessoais, os usuários poderão entrar em contato por meio dos canais de comunicação disponibilizados no site.
+</p>
+<p>Solicitações relacionadas aos direitos previstos na LGPD serão analisadas e encaminhadas conforme os procedimentos
+    aplicáveis.</p>
+<p><strong>Canal de contato para assuntos relacionados à privacidade:</strong> {{ user.email }}.</p>
+<p><strong>Responsável pelo tratamento de dados pessoais:</strong> {{ user.username }}.</p>
+
+<h4>17. Considerações finais</h4>
+<p>A proteção da privacidade é um compromisso permanente e parte integrante da responsabilidade de manter um ambiente
+    digital confiável.</p>
+<p>Acreditamos que a transparência no tratamento das informações pessoais, aliada à adoção de boas práticas de
+    segurança, contribui para estabelecer uma relação de confiança entre a plataforma e seus usuários.</p>
+<p>Nosso objetivo é proporcionar um ambiente destinado ao compartilhamento de conhecimentos, à publicação de conteúdos e
+    à interação entre pessoas interessadas em Tecnologia da Informação, respeitando os direitos individuais e a
+    privacidade de todos os envolvidos.</p>
+<p><strong>A informação é um dos recursos mais valiosos da sociedade digital. Proteger os dados pessoais é reconhecer o
+        valor das pessoas por trás dessas informações.</strong></p>
+
+</section>
+{% endblock %}
+
+{% block aside %}
+
+<h3><i class="bi bi-plus-lg"></i> Sobre</h3>
+<div class="list-group mt-3">
+    <a href="{% url 'about_site' %}" class="list-group-item list-group-item-action">Sobre o Site</a>
+    <a href="{% url 'about_owner' %}" class="list-group-item list-group-item-action">Sobre o Autor</a>
+    <a href="{% url 'privacy' %}" class="list-group-item list-group-item-action">Políticas de Privacidade</a>
+</div>
+
+{% endblock %}

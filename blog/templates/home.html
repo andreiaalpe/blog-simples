@@ -5,7 +5,7 @@
 {% block content %}
 <section>
 
-    <h2 class="mb-4">Postagens</h2>
+    {# <h2 class="mb-4">Postagens</h2> #}
 
     <div class="alert alert-secondary p-2 text-end">
         <small><em>{{ total_posts }} postagens no total</em></small>
@@ -16,7 +16,7 @@
         {# Loop para iterar cada postagem #}
         {% for post in posts %}
 
-        <div class="pb-3 col-12 col-sm-6 col-lg-3">
+       <div class="pb-3 col-12 col-sm-6 col-md-4 col-lg-3">
 
             <div class="card h-100">
                 <img class="card-img-top w-100" src="{{ post.thumbnail }}" alt="{{ post.title }}">

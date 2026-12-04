@@ -1,32 +1,85 @@
+{# blog\templates\post_detail.html #}
+
 {% extends '_base.html' %}
 {% load static %}
 {% block content %}
 <article>
+
     {% if post.thumbnail %}
-    <div><img src="{{ post.thumbnail }}" alt="{{ post.title }}" class="w-100 rounded"></div>
+    <div class="text-center">
+        <img src="{{ post.thumbnail }}" alt="{{ post.title }}" class="w-100 rounded">
+        <small class="d-block">{{ post.summary }}</small>
+    </div>
     {% endif %}
 
-    <h2 class="my-4">{{ post.title }}</h2>
-    <div class="alert alert-secondary p-2 text-end">
+    {# <h2 class="my-4">{{ post.title }}</h2> #}
+
+    <div class="alert alert-secondary mt-3 p-2 text-end">
         <small><em>
                 Por {{ post.user.name|default:post.user.username }}
                 em {{ post.created_at|date:"d/m/Y \à\s H:i" }}.
             </em></small>
     </div>
+
     <div>{{ post.textbody|safe }}</div>
+
 </article>
 
+{# Comentários #}
+
+{% if post.allow_comments %}
+<section id="comments" class="mt-5">
+    <hr>
+    <h4 class="mb-3">Comentários ({{ comments|length }})</h4>
+
+    {% if user.is_authenticated %}
+    <form method="post" class="mb-4">
+        {% csrf_token %}
+        {{ form.text.label_tag }}
+        {{ form.text }}
+        {% for error in form.text.errors %}
+        <div class="text-danger small">{{ error }}</div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary mt-2">Comentar</button>
+    </form>
+    {% else %}
+    <div class="alert alert-info">
+        <a href="#" data-bs-toggle="modal" data-bs-target="#loginModal">Faça login</a> para comentar.
+    </div>
+    {% endif %}
+
+    <hr>
+    {% for comment in comments %}
+    <div class="card mb-3">
+        <div class="card-body">
+            <p class="card-text">{{ comment.text|linebreaksbr }}</p>
+        </div>
+        <div class="card-footer text-muted small">
+            {{ comment.user.name|default:comment.user.username }}
+            em {{ comment.created_at|date:"d/m/Y \à\s H:i" }}
+        </div>
+    </div>
+    {% empty %}
+    <p class="text-muted">Ainda não há comentários. Seja o primeiro!</p>
+    {% endfor %}
+</section>
+{% else %}
+<hr>
+<p class="text-center"><em>Comentários bloqueados nesta postagem.</em></p>
+{% endif %}
 {% endblock %}
 
 {% block aside %}
 
 {# Imagem padrão caso o usuário não tenha imagem. #}
+{% static 'img/anonimous.jpg' as default_image %}
 
 <aside>
+
     <h5>{{ post.user.name|default:post.user.username }}</h5>
-    <img src="{{ post.user.image_url }}" alt="{{ post.user.name }}"
-        class="img-fluid rounded mx-auto d-block mt-2">
+    <img src="{{ post.user.image_url }}" alt="{{ post.user.name }}" class="img-fluid rounded mx-auto d-block mt-2">
     <small class="d-block text-center mt-2">Membro desde {{ post.user.date_joined|date:"d/m/Y" }}</small>
+
 </aside>
 
 {% endblock %}

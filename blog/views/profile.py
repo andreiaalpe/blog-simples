@@ -21,6 +21,7 @@ def profile(request):
     return render(request, 'profile.html', {
         'user': user,
         'posts': posts,
+        'page_title': f"Perfil de {user.username}",
     })
 
 
@@ -30,7 +31,7 @@ def edit_profile(request):
     # Recebe os dados do usuário logado
     user = request.user
 
-    # Recebe os dados do model do formulário
+    # Recebe os dados do model para preencher o formulário
     form = ProfileForm(
         request.POST or None,
         request.FILES or None,
@@ -46,15 +47,25 @@ def edit_profile(request):
             messages.success(request, 'Perfil atualizado com sucesso!')
             return redirect('profile')
 
-    # Mostra o formulário ainda não enviado e preenchido
+    # Mostra o formulário ainda não enviado, já preenchido
     return render(
         request,
         'edit_profile.html',
-        {'form': form}
+        {
+            'form': form,
+            'page_title': f"Editar {user.username}"
+        }
     )
 
 # view "especial" para mostrar mensagens de feedback na troca da senha
+
+
 class PasswordChangeView(SuccessMessageMixin, BasePasswordChangeView):
     template_name = 'password/change.html'
     success_url = reverse_lazy('profile')
     success_message = 'Sua senha foi alterada com sucesso!'
+
+    def get_context_data(self, **kwargs):                                    
+        context = super().get_context_data(**kwargs)                         
+        context['page_title'] = 'Alterar Senha'                              
+        return context             

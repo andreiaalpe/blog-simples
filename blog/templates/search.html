@@ -1,0 +1,60 @@
+{% extends '_base.html' %}
+
+
+{% block content %}
+
+<div>
+
+    {# <h2 class="h3 mb-3">Resultados da pesquisa</h2> #}
+
+
+    {% if not q %}
+
+    <p class="text-muted">Digite algo para pesquisar.</p>
+
+    {% else %}
+
+    <div class="alert alert-secondary text-muted mb-4">
+
+        {{ posts|length }} resultado{{ posts|length|pluralize }} para
+
+        &quot;<strong>{{ q }}</strong>&quot;.
+
+    </div>
+
+    <div class="container-search">
+
+
+        {% for post in posts %}
+
+        <article class="mb-4 d-flex gap-1 gap-sm-2 gap-md-1 flex-column flex-sm-row flex-md-column flex-lg-row">
+
+            <img src="{{ post.thumbnail }}" alt="{{ post.title }}" class="img-fluid img-thumbnail search-img-thumbnail">
+
+            <div>
+
+                <h2 class="h5 mb-1"><a href="{% url 'post_detail' id=post.id %}">{{ post.title }}</a></h2>
+
+                <p class="mb-0">{{ post.summary }}</p>
+
+            </div>
+
+        </article>
+
+        {% empty %}
+
+        <div class="alert alert-warning">Nenhum post encontrado. Tente outros termos.</div>
+
+        {% endfor %}
+
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
+
+
+{% block aside %}{% endblock %}

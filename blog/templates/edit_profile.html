@@ -1,7 +1,7 @@
 {# blog\templates\edit_profile.html #}
 
 {% extends '_base.html' %}
-
+{% load blog_tags %}
 {% block content %}
 
 {# <h2 class="mb-4">Editar perfil</h2> #}
@@ -20,11 +20,11 @@
             <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
 
             {% if field.name == 'image' %}
-                {% if field.value %}
-                    <div class="mb-2 text-center profile-edit-image">
-                        <img src="{{ field.value.url }}" alt="Foto atual" class="img-thumbnail">
-                    </div>
-                {% endif %}
+            {% if field.value %}
+            <div class="mb-2 text-center profile-edit-image">
+                <img src="{{ field.value.url }}" alt="Foto atual" class="img-thumbnail">
+            </div>
+            {% endif %}
             {% endif %}
 
             {{ field }}
@@ -55,4 +55,20 @@
 
 {% endblock %}
 
-{% block aside %}{% endblock %}
+{% block aside %}
+<aside>
+
+    <h5>Mais de {{ user.username }}</h5>
+    {% random_posts_by_author author=user as more %}
+    <div class="list-group mt-3">
+        {% for p in more %}
+        <a href="{% url 'post_detail' id=p.id%}"
+            class="list-group-item list-group-item-action d-flex align-items-center gap-2">
+            <img src="{{ p.thumbnail }}" alt="{{ p.title }}" class="img-fluid search-img-aside rounded">
+            <small>{{ p.title }}</small>
+        </a>
+        {% endfor %}
+    </div>
+
+</aside>
+{% endblock %}

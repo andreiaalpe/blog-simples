@@ -1,10 +1,12 @@
 {# blog\templates\about_site.html #}
 {% extends '_base.html' %}
 {% load static %}
+{% load blog_tags %}
 {% block content %}
 <section>
 
-    <img src="{% static 'img/favicon.png' %}" alt="site_name" class="float-start me-4 mb-4 rounded" style="width: 200px;">
+    <img src="{% static 'img/favicon.png' %}" alt="site_name" class="float-start me-4 mb-4 rounded"
+        style="width: 200px;">
 
     <h4 class="mb-4 text-center">Tecnologia, conhecimento e inovação em um só lugar!</h4>
 
@@ -97,11 +99,62 @@
 
 {% block aside %}
 
-<h3><i class="bi bi-plus-lg"></i> Sobre</h3>
-<div class="list-group mt-3">
-    <a href="{% url 'about_site' %}" class="list-group-item list-group-item-action">Sobre o Site</a>
-    <a href="{% url 'about_owner' %}" class="list-group-item list-group-item-action">Sobre o Autor</a>
-    <a href="{% url 'privacy' %}" class="list-group-item list-group-item-action">Políticas de Privacidade</a>
-</div>
+<aside>
+
+    <h5><i class="bi bi-plus-lg"></i> Sobre</h5>
+    <div class="list-group mt-3">
+        <a href="{% url 'about_site' %}" class="list-group-item list-group-item-action">Sobre o Site</a>
+        <a href="{% url 'about_owner' %}" class="list-group-item list-group-item-action">Sobre o Autor</a>
+        <a href="{% url 'privacy' %}" class="list-group-item list-group-item-action">Políticas de Privacidade</a>
+    </div>
+
+    &nbsp;
+    <h5><i class="bi bi-plus-lg"></i> Visitados</h5>
+    {% most_viewed_posts as viewed %}
+    <div class="list-group mt-3">
+        {% for p in viewed %}
+        <a href="{% url 'post_detail' id=p.id%}"
+            class="list-group-item list-group-item-action d-flex align-items-center gap-2">
+            <img src="{{ p.thumbnail }}" alt="{{ p.title }}" class="img-fluid search-img-aside rounded">
+            <small>{{ p.title }}</small>
+        </a>
+        {% endfor %}
+    </div>
+
+    &nbsp;
+    <h5><i class="bi bi-plus-lg"></i> Comentados</h5>
+    {% most_commented_posts as popular %}
+    <div class="list-group mt-3">
+        {% for p in popular %}
+        <a href="{% url 'post_detail' id=p.id%}"
+            class="list-group-item list-group-item-action d-flex align-items-center gap-2">
+            <img src="{{ p.thumbnail }}" alt="{{ p.title }}" class="img-fluid search-img-aside rounded">
+            <small>{{ p.title }}</small>
+        </a>
+        {% empty %}
+        <span class=" text-center list-group-item list-group-item-action d-flex align-items-center gap-2"><em>Nenhum
+                Post
+                com comentários ainda!</em></span>
+        {% endfor %}
+    </div>
+
+    &nbsp;
+    <h5>Veja Também</h5>
+    {% minus_viewed_posts as inpopular %}
+    <div class="list-group mt-3">
+        {% for p in inpopular %}
+        <a href="{% url 'post_detail' id=p.id%}"
+            class="list-group-item list-group-item-action d-flex align-items-center gap-2">
+            <img src="{{ p.thumbnail }}" alt="{{ p.title }}" class="img-fluid search-img-aside rounded">
+            <small>{{ p.title }}</small>
+        </a>
+        {% empty %}
+        <span class=" text-center list-group-item list-group-item-action d-flex align-items-center gap-2"><em>Nenhum
+                Post
+                com comentários ainda!</em></span>
+        {% endfor %}
+    </div>
+
+</aside>
 
 {% endblock %}

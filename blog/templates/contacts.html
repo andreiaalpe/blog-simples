@@ -1,5 +1,6 @@
 {# blog\templates\contacts.html #}
 {% extends '_base.html' %}
+{% load blog_tags %}
 {% block content %}
 <section>
     {# <h2>Faça Contato</h2> #}
@@ -43,8 +44,33 @@
 {# Esse trecho será substituído no template base! #}
 {% block aside %}
 <aside>
-    <h3>Mais Contatos</h3>
-    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Cum consequuntur, eaque, ab dolorum odio amet
-        reprehenderit.</p>
+    <h5><i class="bi bi-plus-lg"></i> Contatos</h5>
+    <div class="list-group mt-3">
+        <a href="#facebook" class="list-group-item list-group-item-action d-flex align-items-center gap-2">
+            <i class="bi bi-facebook"></i> <span>Facebook</span>
+        </a>
+        <a href="#Instagram" class="list-group-item list-group-item-action d-flex align-items-center gap-2">
+            <i class="bi bi-instagram"></i> <span>Instagram</span>
+        </a>
+        <a href="#youtube" class="list-group-item list-group-item-action d-flex align-items-center gap-2">
+            <i class="bi bi-youtube"></i> <span>Youtube</span>
+        </a>
+        <a href="#github" class="list-group-item list-group-item-action d-flex align-items-center gap-2">
+            <i class="bi bi-github"></i> <span>GitHub.com</span>
+        </a>
+    </div>
+
+    &nbsp;
+    <h5><i class="bi bi-plus-lg"></i> Visitados</h5>
+    {% most_viewed_posts as viewed %}
+    <div class="list-group mt-3">
+        {% for p in viewed %}
+        <a href="{% url 'post_detail' id=p.id%}"
+            class="list-group-item list-group-item-action d-flex align-items-center gap-2">
+            <img src="{{ p.thumbnail }}" alt="{{ p.title }}" class="img-fluid search-img-aside rounded">
+            <small>{{ p.title }}</small>
+        </a>
+        {% endfor %}
+    </div>
 </aside>
 {% endblock %}

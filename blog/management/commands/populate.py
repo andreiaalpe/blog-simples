@@ -162,7 +162,7 @@ class Command(BaseCommand):
                     created_at=self.random_date(),
                     summary=data['summary'],
                     textbody=data['textbody'],
-                    thumbnail=f'https://picsum.dev/800/450?random={random_image}',
+                    thumbnail=f'https://picsum.photos/800/450?random={random_image}',
                     is_active=True,
                     is_deleted=False,
                 )

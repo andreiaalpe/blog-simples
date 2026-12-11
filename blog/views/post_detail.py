@@ -60,7 +60,8 @@ def post_detail(request, id):
 
         if request.method == 'POST':
             if not request.user.is_authenticated:
-                messages.error(request, 'Você precisa estar logado para comentar.')
+                messages.error(
+                    request, 'Você precisa estar logado para comentar.')
                 return redirect_to_login(request.path)
 
             form = CommentForm(request.POST)

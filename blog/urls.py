@@ -19,5 +19,5 @@ urlpatterns = [
     path('about_site/', views.about_site, name='about_site'),
     path('about_owner/', views.about_owner, name='about_owner'),
     path('privacy/', views.privacy, name='privacy'),
-    path('search/', views.search, name='search'), 
+    path('search/', views.search, name='search'),
 ]
